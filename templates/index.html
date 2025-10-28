@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI House Price Predictor</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏠 AI House Price Prediction</h1>
+            <p>Powered by FastAPI ⚡ | Created by <b>Pallavi Singpure</b></p>
+        </header>
+
+        <form action="/predict" method="post" class="prediction-form">
+            <div class="grid">
+                <input type="number" name="area" placeholder="Area (sq.ft)" required>
+                <input type="number" name="bedrooms" placeholder="Bedrooms" required>
+                <input type="number" name="bathrooms" placeholder="Bathrooms" required>
+                <input type="number" name="stories" placeholder="Stories" required>
+
+                <select name="mainroad">
+                    <option value="yes">Mainroad: Yes</option>
+                    <option value="no">Mainroad: No</option>
+                </select>
+                <select name="guestroom">
+                    <option value="yes">Guestroom: Yes</option>
+                    <option value="no">Guestroom: No</option>
+                </select>
+                <select name="basement">
+                    <option value="yes">Basement: Yes</option>
+                    <option value="no">Basement: No</option>
+                </select>
+                <select name="hotwaterheating">
+                    <option value="yes">Hotwater Heating: Yes</option>
+                    <option value="no">Hotwater Heating: No</option>
+                </select>
+                <select name="airconditioning">
+                    <option value="yes">Air Conditioning: Yes</option>
+                    <option value="no">Air Conditioning: No</option>
+                </select>
+                <input type="number" name="parking" placeholder="Parking" required>
+                <select name="prefarea">
+                    <option value="yes">Preferred Area: Yes</option>
+                    <option value="no">Preferred Area: No</option>
+                </select>
+                <select name="furnishingstatus">
+                    <option value="furnished">Furnished</option>
+                    <option value="semi-furnished">Semi-Furnished</option>
+                    <option value="unfurnished">Unfurnished</option>
+                </select>
+            </div>
+            <button type="submit">Predict Price</button>
+        </form>
+
+        {% if prediction %}
+        <div class="result">{{ prediction }}</div>
+        {% endif %}
+
+        <h2>📊 Previous Predictions</h2>
+        <table>
+            <tr>
+                <th>ID</th><th>Area</th><th>Bedrooms</th><th>Bathrooms</th>
+                <th>Stories</th><th>Price (₹)</th><th>Date</th>
+            </tr>
+            {% for r in rows %}
+            <tr>
+                <td>{{r[0]}}</td><td>{{r[1]}}</td><td>{{r[2]}}</td><td>{{r[3]}}</td>
+                <td>{{r[4]}}</td><td>{{"{:,.0f}".format(r[13])}}</td><td>{{r[14]}}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>
